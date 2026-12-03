@@ -135,7 +135,7 @@ section{padding:104px 0}
 .row{counter-increment:feat;position:relative;padding:28px 32px;display:grid;grid-template-columns:54px minmax(0,15rem) minmax(0,1fr);gap:28px;align-items:center;transition:background-color .2s ease}
 .row+.row{border-top:1px solid var(--rule-strong)}
 .row:hover{background:var(--sand-100)}
-.row::before{content:counter(feat,decimal-leading-zero);display:grid;place-items:center;width:54px;height:54px;margin:0;font-family:var(--font-head);font-weight:800;font-size:.95rem;line-height:1;color:var(--brown-ink);background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.row::before{content:counter(feat);display:grid;place-items:center;width:54px;height:54px;margin:0;font-family:var(--font-head);font-weight:800;font-size:.95rem;line-height:1;color:var(--brown-ink);background:var(--gold);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
 .row-name{font-size:1.2rem;font-weight:700;color:var(--ink);margin:0}
 .row-body p{font-size:.95rem;color:var(--ink-secondary);margin:0}
 .row-body p+p{margin-top:.8em}
