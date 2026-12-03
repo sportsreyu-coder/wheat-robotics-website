@@ -1,6 +1,6 @@
 # WHEAT Foundation Website
 
-Website for **WHEAT** — the Watchung Hills Education and Technology
+Website for **WHEAT**, the Watchung Hills Education and Technology
 Foundation, a 501(c)(3)-eligible nonprofit supporting STEM, robotics, and
 technology education programs (including the Wheat Robotics team).
 
@@ -21,7 +21,7 @@ assets/favicon.svg   Site icon (also used as the inline logo mark)
 
 ## Running locally
 
-No build tools needed — just serve the folder, e.g.:
+No build tools needed. Just serve the folder, e.g.:
 
 ```bash
 python3 -m http.server 8000
@@ -47,6 +47,6 @@ website (wheatrobotics.org) has expired and is now a parked domain:
 - Online donation platform link (e.g. Zeffy, PayPal Giving Fund, Stripe) in [get-involved.html](get-involved.html)
 - Full board roster beyond the current president (Anuj Shah) and Bo Li (board member)
 - Exact meeting days/times and sponsorship dollar tiers
-- Contact form: sends through Web3Forms (`data-web3form` in [js/main.js](js/main.js)). Paste the real access key from web3forms.com in place of `YOUR_ACCESS_KEY` in [contact.html](contact.html); until then submissions fail with a friendly error
-- Volunteer form: still opens the visitor's email app (`data-mailto-form` in [js/main.js](js/main.js)): it goes to board@wheatrobotics.org, except "Mentor / Coach a team", which goes to danwasserman@wheatrobotics.org
+- Contact form: sends through Web3Forms (`data-web3form` in [js/main.js](js/main.js)). The access key is in [contact.html](contact.html); submissions go to board@wheatrobotics.org (the recipient is set in the Web3Forms dashboard)
+- Volunteer form: still opens the visitor's email app (`data-mailto-form` in [js/main.js](js/main.js)): every option goes to board@wheatrobotics.org
 - More photos: the homepage hero and gallery use 2024-25 build season and 2025-26 Mount Olive shots from the team's Robotics Photos Drive folder; there are no banquet or parents-night photos there yet

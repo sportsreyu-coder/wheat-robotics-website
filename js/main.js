@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
       var data = new FormData(form);
       var topic = data.get("topic");
       var name = (data.get("name") || "").trim();
-      data.set("subject", "Website contact" + (topic ? " — " + topic : "") + (name ? " from " + name : ""));
+      data.set("subject", "Website contact" + (topic ? ": " + topic : "") + (name ? " from " + name : ""));
 
       if (button) { button.disabled = true; button.textContent = "Sending..."; }
       showStatus("Sending...", "");
@@ -126,7 +126,7 @@ document.addEventListener("DOMContentLoaded", function () {
         })
         .then(function () {
           form.reset();
-          showStatus("Message sent! Thanks for reaching out — we'll get back to you soon.", "success");
+          showStatus("Message sent! Thanks for reaching out. We'll get back to you soon.", "success");
         })
         .catch(function (err) {
           if (window.console) console.error("Contact form error:", err && err.message);
@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
               choice = "Other: " + otherInput.value.trim();
             }
             if (opt.getAttribute("data-subject")) subject = opt.getAttribute("data-subject");
-            else subject += " — " + choice;
+            else subject += ": " + choice;
           }
         }
         if (value) lines.push(name + ": " + value);
