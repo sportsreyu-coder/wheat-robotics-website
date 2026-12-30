@@ -19,6 +19,7 @@ js/main.js            Menu button, footer year, Web3Forms contact form, mailto v
 js/app.js             Glass panels, season tabs, hero depth, copy buttons
 assets/images/scene/  Rendered wheat field and robot pictures
 assets/images/        Team photos, awards, board headshots, logo
+tools/robot-pictures/ Source for the scene pictures, with its own README (not published)
 ```
 
 The robot in the pictures is a simplified model based on photos of the
