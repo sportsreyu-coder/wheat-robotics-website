@@ -247,8 +247,8 @@ closeMenuOnLeave();
 const head = $('.page-head .words'); if (head) glass(head, { rim: 22, strength: 60 });
 const hero = $('.hero'); if (hero) sceneDepth(hero);
 
-/* The season. Each month is one picture of the field, the robot as it stood the month before, and the parts that arrive now.
-   All of them share one camera, so the field can change around the robot while the new parts come down onto it. */
+/* The season. Each month is one picture of the place, the robot as it stood the month before, and the parts that arrive now.
+   All of them share one camera, so the shop can turn into the field while the new parts come down onto it. */
 const year = $('.year');
 if (year) {
   const months = $$('.month', year), fresh = months.map(m => $('.fresh', m));

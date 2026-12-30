@@ -17,14 +17,14 @@ contact.html          Contact form and details
 css/styles.css        Shared stylesheet
 js/main.js            Menu button, footer year, Web3Forms contact form, mailto volunteer form
 js/app.js             Glass panels, season tabs, hero depth, copy buttons
-assets/images/scene/  Rendered wheat field and robot pictures
+assets/images/scene/  Rendered robot pictures
 assets/images/        Team photos, awards, board headshots, logo
 tools/robot-pictures/ Source for the scene pictures, with its own README (not published)
 ```
 
 The robot in the pictures is a simplified model based on photos of the
 team's 2026 robot, not the real CAD. Each month of the season section uses
-a full scene (`march.webp`), the robot so far (`march-old.webp`) and the
+the place (`march.webp`), the robot so far (`march-old.webp`) and the
 parts added that month (`march-new.webp`).
 
 ## Running locally
