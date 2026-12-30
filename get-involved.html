@@ -1,220 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Get Involved | WHEAT Foundation</title>
-<meta name="description" content="Donate, volunteer, or become a sponsor to support WHEAT's STEM and robotics programs.">
-<link rel="icon" type="image/png" href="assets/images/team41-logo.png">
-<link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get involved | WHEAT Foundation</title>
+<meta name="description" content="Donate, volunteer or sponsor Team 41 through the WHEAT Foundation, a 501(c)(3) nonprofit.">
+<link rel="icon" type="image/png" href="/assets/images/team41-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap">
+<link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
-
-<header class="site-header">
-  <div class="nav-wrap">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="assets/images/team41-logo.png" alt="" width="44" height="44">
-      <span class="brand-text">
-        <span class="brand-name">WHEAT</span>
-        <span class="brand-tagline">Education &amp; Technology Foundation</span>
-      </span>
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
-      <span class="nav-toggle-bar"></span>
-      <span class="nav-toggle-bar"></span>
-      <span class="nav-toggle-bar"></span>
-    </button>
-    <nav class="main-nav" id="main-nav" aria-label="Primary">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/about">About</a></li>
-        <li><a href="/programs">Programs</a></li>
-        <li><a href="/get-involved" aria-current="page">Get Involved</a></li>
-        <li><a href="/contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
+<a class="skip" href="#main">Skip to main content</a>
+<header class="nav glass"><a class="brand" href="/"><img src="/assets/images/team41-logo.png" alt="" width="40" height="40"><span>WHEAT</span></a>
+  <nav id="main-nav" class="main-nav glide" aria-label="Primary"><div class="glide-layer"></div><a data-glide href="/about">About</a><a data-glide href="/programs">Programs</a><a data-glide href="/get-involved" aria-current="page">Get involved</a><a data-glide href="/contact">Contact</a></nav>
+  <a class="btn give press" href="/get-involved#donate">Donate</a>
+  <button class="nav-toggle press" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span></button></header>
 <main id="main">
-
-  <section class="page-hero">
-    <div class="container">
-      <h1>Get Involved</h1>
-      <p>
-        WHEAT runs entirely on donations, volunteers, and community
-        sponsors. Here's how you can help Team 41 build its next robot.
-      </p>
-    </div>
-  </section>
-
-  <section id="donate">
-    <div class="container">
-      <div class="grid grid-2">
-        <div>
-          <h2>Support our students</h2>
-          <p>
-            Every gift to WHEAT goes directly toward robot parts,
-            maintenance, and machining for Team 41
-            students who couldn't otherwise afford to compete.
-          </p>
-          <div class="callout">
-            <h3>Online donation processor not yet connected</h3>
-            <p>
-              <em>(Placeholder: once a donation platform (e.g. Zeffy,
-              PayPal Giving Fund, or Stripe) is set up, replace the
-              button below with the real checkout link. Until then, use
-              a check or contact us directly.)</em>
-            </p>
-          </div>
-          <div class="button-row" style="margin-top: 20px;">
-            <a class="btn btn-primary" href="#" aria-disabled="true" onclick="return false;">Donate Online (coming soon)</a>
-            <a class="btn btn-outline" href="/contact">Ask About Other Ways to Give</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Other ways to give</h3>
-          <ul>
-            <li><strong>Check:</strong> made payable to "WHEAT (Watchung Hills Education and Technology Foundation)," mailed to 108 Stirling Rd, Warren, NJ 07059.</li>
-            <li><strong>Employer matching:</strong> ask your employer if they match charitable donations. WHEAT's EIN is 26-3031711.</li>
-            <li><strong>In-kind donations:</strong> tools, electronics, or shop materials for the build season. <a href="/contact">Contact us</a> to coordinate.</li>
-          </ul>
-          <p class="form-note">
-            WHEAT is a 501(c)(3) nonprofit (EIN 26-3031711). Donations
-            are tax-deductible to the extent allowed by law.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-alt" id="volunteer">
-    <div class="container">
-      <div class="section-head center">
-        <h2>Share your time and skills</h2>
-        <p>
-          We're always looking for mentors, coaches, event-day helpers,
-          and board members. Tell us how you'd like to help.
-        </p>
-      </div>
-      <form data-mailto-form data-mailto="board@wheatrobotics.org" data-subject="Volunteer interest" aria-describedby="volunteer-form-note">
-        <div class="form-row">
-          <div>
-            <label for="v-name">Full name</label>
-            <input type="text" id="v-name" name="name" autocomplete="name" required>
-          </div>
-          <div>
-            <label for="v-email">Email</label>
-            <input type="email" id="v-email" name="email" autocomplete="email" required>
-          </div>
-        </div>
-        <div>
-          <label for="v-interest">How would you like to help?</label>
-          <select id="v-interest" name="interest" data-other-toggle="v-interest-other-wrap">
-            <option data-subject="Mentor application">Mentor / Coach a team</option>
-            <option>Help at events</option>
-            <option>Join the Board</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div id="v-interest-other-wrap" hidden>
-          <label for="v-interest-other">What would you like to apply for?</label>
-          <input type="text" id="v-interest-other" name="interest_other" placeholder="e.g. Photography, fundraising, CAD help">
-        </div>
-        <div>
-          <label for="v-message">Tell us a bit about yourself</label>
-          <textarea id="v-message" name="message" rows="4"></textarea>
-        </div>
-        <div class="button-row">
-          <button class="btn btn-primary" type="submit">Submit Interest Form</button>
-        </div>
-        <p id="volunteer-form-note" class="form-note form-submit-note" hidden>
-          Your email app should open with your details filled in. If it
-          doesn't, email <a href="mailto:board@wheatrobotics.org">board@wheatrobotics.org</a>.
-        </p>
-      </form>
-    </div>
-  </section>
-
-  <section id="sponsor">
-    <div class="container">
-      <div class="grid grid-2">
-        <div>
-          <h2>Partner with WHEAT</h2>
-          <p>
-            Local businesses and organizations can sponsor a season or
-            help cover a specific need, like robot parts, machining, or shop
-            tools. Sponsorship supports students directly and puts your
-            name in front of an engaged community of families, educators,
-            and future engineers. Team 41 has been supported by sponsors
-            including Picatinny Arsenal, Nokia Bell Labs, Petillo
-            Companies, the Warren Lions Club, the Gene Haas Foundation,
-            Thorlabs, The Knotts Company, and the Intuitive Foundation.
-          </p>
-          <div class="button-row">
-            <a class="btn btn-outline" href="/contact">Request Sponsorship Info</a>
-          </div>
-        </div>
-        <div class="card">
-          <h3>Ways to sponsor</h3>
-          <ul>
-            <li><strong>Season sponsor:</strong> fund a share of the team's annual budget for parts and machining.</li>
-            <li><strong>In-kind sponsor:</strong> donate shop tools, electronics, or manufacturing services (e.g. machining, 3D printing).</li>
-            <li><strong>Event sponsor:</strong> support a specific competition, build-season meal, or outreach event.</li>
-          </ul>
-          <p class="form-note"><em>(Placeholder: specific dollar tiers and benefits to be finalized by the board.)</em></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<section class="page-head"><img src="/assets/images/scene/head-get-involved.webp" alt="" width="2200" height="1240" fetchpriority="high"><div class="wrap"><div class="words glass" data-enter><h1 style="--rise:14px">Help build the next robot</h1><p style="--rise:8px;--wait:110ms">WHEAT runs on donations, volunteers and community sponsors. Here is how to join in.</p></div></div></section>
+<section class="block" id="donate"><div class="wrap split"><div><h2>Donate</h2><p>Every gift goes toward robot parts, maintenance and machining for Team 41 students who couldn’t otherwise afford to compete.</p><p>Online giving isn’t set up yet, so a check is the way to give today.</p><p><a class="btn press" href="/contact">Ask about other ways to give</a></p></div>
+  <div><dl class="check">
+  <div><dt>Make it out to</dt><dd>WHEAT (Watchung Hills Education and Technology Foundation)</dd><button type="button" class="copy press" data-copy="WHEAT (Watchung Hills Education and Technology Foundation)" aria-label="Copy payee"><span class="swap"><span class="before">Copy</span><span class="after">Copied</span></span><span class="sr" role="status"></span></button></div>
+  <div><dt>Mail it to</dt><dd>108 Stirling Rd, Warren, NJ 07059</dd><button type="button" class="copy press" data-copy="108 Stirling Rd, Warren, NJ 07059" aria-label="Copy address"><span class="swap"><span class="before">Copy</span><span class="after">Copied</span></span><span class="sr" role="status"></span></button></div>
+  <div><dt>EIN, for matching gifts</dt><dd>26-3031711</dd><button type="button" class="copy press" data-copy="26-3031711" aria-label="Copy EIN"><span class="swap"><span class="before">Copy</span><span class="after">Copied</span></span><span class="sr" role="status"></span></button></div>
+</dl><dl class="rows small"><div><dt>Employer matching</dt><dd>Ask your employer if they match charitable donations, and give them our EIN.</dd></div><div><dt>In-kind gifts</dt><dd>Tools, electronics or shop materials for the build season. <a href="/contact">Contact us</a> to coordinate.</dd></div></dl><p class="fine">WHEAT is a 501(c)(3) nonprofit. Donations are tax-deductible to the extent allowed by law.</p></div></div></section>
+ <section class="block tint" id="volunteer"><div class="wrap split"><div><h2>Volunteer</h2><p>We’re always looking for mentors, coaches, event-day helpers and board members. Tell us how you’d like to help.</p></div>
+  <form class="form" data-mailto-form data-mailto="board@wheatrobotics.org" data-subject="Volunteer interest" aria-describedby="volunteer-form-note">
+   <div class="field"><label for="v-name">Full name</label><input type="text" id="v-name" name="name" autocomplete="name" required></div>
+   <div class="field"><label for="v-email">Email</label><input type="email" id="v-email" name="email" autocomplete="email" required></div>
+   <div class="field wide"><label for="v-interest">How would you like to help?</label><select id="v-interest" name="interest" data-other-toggle="v-interest-other-wrap"><option data-subject="Mentor application">Mentor / Coach a team</option><option>Help at events</option><option>Join the Board</option><option value="Other">Other</option></select></div>
+   <div class="field wide" id="v-interest-other-wrap" hidden><label for="v-interest-other">What would you like to apply for?</label><input type="text" id="v-interest-other" name="interest_other" placeholder="e.g. Photography, fundraising, CAD help"></div>
+   <div class="field wide"><label for="v-message">Tell us a bit about yourself</label><textarea id="v-message" name="message" rows="4"></textarea></div>
+   <div class="field wide"><button class="btn press" type="submit">Email us your details</button></div>
+   <p id="volunteer-form-note" class="fine wide form-submit-note" hidden>Your email app should open with your details filled in. If it doesn’t, email <a href="mailto:board@wheatrobotics.org">board@wheatrobotics.org</a>.</p></form></div></section>
+ <section class="block" id="sponsor"><div class="wrap split"><div><h2>Sponsor</h2><p>Local businesses and organizations can sponsor a season or cover a specific need. It supports students directly and puts your name in front of families, educators and future engineers.</p><p><a class="btn press" href="/contact">Ask about sponsorship</a></p></div>
+  <div><dl class="rows"><div><dt>A season</dt><dd>Fund a share of the team’s annual budget for parts and machining.</dd></div><div><dt>In kind</dt><dd>Donate shop tools, electronics or manufacturing services such as machining or 3D printing.</dd></div><div><dt>An event</dt><dd>Support a competition, a build-season meal or an outreach event.</dd></div></dl>
+  <p class="fine">Past and present sponsors include Picatinny Arsenal, Nokia Bell Labs, Petillo Companies, Warren Lions Club, Gene Haas Foundation, Thorlabs, The Knotts Company and the Intuitive Foundation.</p></div></div></section>
 </main>
-
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <img class="brand-mark" src="assets/images/team41-logo.png" alt="" width="44" height="44">
-          <span class="brand-name">WHEAT</span>
-        </div>
-        <p>
-          Watchung Hills Education and Technology Foundation is the
-          all-volunteer 501(c)(3) nonprofit supporting Team 41, the
-          RoboWarriors, at Watchung Hills Regional High School.
-        </p>
-      </div>
-      <div>
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="/about">About WHEAT</a></li>
-          <li><a href="/programs">Our Programs</a></li>
-          <li><a href="/get-involved">Donate &amp; Volunteer</a></li>
-          <li><a href="/contact">Contact Us</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li>108 Stirling Rd<br>Warren, NJ 07059</li>
-          <li><a href="mailto:board@wheatrobotics.org">board@wheatrobotics.org</a></li>
-          <li><a href="/contact">Send us a message</a></li>
-          <li>EIN: 26-3031711</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; <span data-current-year>2026</span> Watchung Hills Education and Technology Foundation (WHEAT). All rights reserved.</p>
-      <div class="social-links" aria-label="Social media links">
-        <a href="https://www.instagram.com/team41robotics/" target="_blank" rel="noopener" aria-label="Team 41 on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
-        <a href="https://www.youtube.com/@team41robotics" target="_blank" rel="noopener" aria-label="Team 41 on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></a>
-        <a href="https://github.com/Team41Robotics" target="_blank" rel="noopener" aria-label="Team 41 on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script src="js/main.js"></script>
+<div class="close" data-tone="dark"><img src="/assets/images/scene/dusk.webp" alt="" width="2560" height="1900" loading="lazy"><section class="ask wrap"><h2>Questions before you give?</h2><p>Write to the board. We’re parents too, and we’re glad to talk it through.</p><div class="row"><a class="btn big press" href="/contact">Contact us</a></div></section><footer class="foot"><div class="wrap"><div class="foot-top"><p class="foot-name">Watchung Hills Education and Technology Foundation</p>
+  <nav aria-label="Footer"><a href="/about">About</a><a href="/programs">Programs</a><a href="/get-involved">Get involved</a><a href="/contact">Contact</a></nav>
+  <address>108 Stirling Rd, Warren, NJ 07059<br><a href="mailto:board@wheatrobotics.org">board@wheatrobotics.org</a></address></div>
+  <div class="foot-end"><p>&copy; <span data-current-year>2026</span> WHEAT. A 501(c)(3) nonprofit, EIN 26-3031711.</p><p><a href="https://www.instagram.com/team41robotics/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.youtube.com/@team41robotics" target="_blank" rel="noopener">YouTube</a> <a href="https://github.com/Team41Robotics" target="_blank" rel="noopener">GitHub</a></p></div></div></footer></div>
+<script src="/js/main.js" defer></script>
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>
