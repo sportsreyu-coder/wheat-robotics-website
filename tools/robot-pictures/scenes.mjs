@@ -16,6 +16,8 @@ const CROP=[.38,.3,.6,.66];
 const month=(file,look,has,old,fresh,loose=[])=>({size:[2200,1375],look,cam:cam({x:4.1,d:27.5,pitch:-.115}),has,loose,
  layers:{back:PLACE,...(old?{old:{prim:old,show:old}}:{}),fresh:{show:fresh}},
  out:[[file,['back'],.84],...(old?[[file+'-old',['old'],.86,CROP]]:[]),[file+'-new',['fresh'],.86,CROP]]});
+// Match day: the hopper is empty until the balls land in it. The front layer is laid over them, so they end up behind the shooter.
+const fall=m=>({...m,balls:true,layers:{back:m.layers.back,old:m.layers.old,front:{prim:31,show:31,front:1}},out:[m.out[0],m.out[1],['match-front',['front'],.86,CROP]]});
 const head=(id,look,yaw,has,loose,more)=>whole([2200,1240],look,{yaw,x:4.7,d:23.6,pitch:-.16,...more},has,'head-'+id,loose);
 export const scenes={
  hero:whole([2560,1760],field,{d:27,x:3.2,pitch:-.108},127,'hero',[[-7.6,2.2],[6.6,5.2]]),
@@ -24,7 +26,7 @@ export const scenes={
  january:month('january',shop,2,0,2),
  february:month('february',shop,14,2,12),
  march:month('march',shop,31,14,17),
- match:month('match',field,63,31,32),
+ match:fall(month('match',field,63,31,32)), // the balls fall in: see balls.mjs
  night:whole([2560,1900],night,{x:0,d:35,pitch:-.1},127,'night',[[-8,2.6],[7.6,4]]),
  about:head('about',field,-44,127,[[-7,4.5],[5.5,6]]),
  programs:head('programs',shop,219,14,[],{d:19.5,x:3.9,pitch:-.2}),

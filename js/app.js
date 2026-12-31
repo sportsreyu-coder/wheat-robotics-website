@@ -247,28 +247,83 @@ closeMenuOnLeave();
 const head = $('.page-head .words'); if (head) glass(head, { rim: 22, strength: 60 });
 const hero = $('.hero'); if (hero) sceneDepth(hero);
 
+/* Match day: game pieces drop into the hopper. The paths come from a physics simulation (tools/robot-pictures/balls.mjs).
+   Every ball is whole. The robot's front, laid over the canvas, is what hides them once they are in. */
+function fallingBalls(canvas, src) {
+  const ctx = canvas.getContext('2d'), sheet = new Image();
+  let data, time = 0, playing = false, last = 0, asked = false;
+  const length = () => (data.track.length - 1) / data.hz;
+  function draw() {
+    const w = Math.min(Math.round(canvas.clientWidth * Math.min(devicePixelRatio, 2)), 2200), h = Math.round(w / canvas.clientWidth * canvas.clientHeight);
+    if (!data || !w) return;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    ctx.clearRect(0, 0, w, h);
+    const at = Math.min(time, length()) * data.hz, a = data.track[Math.floor(at)], b = data.track[Math.ceil(at)], part = at % 1, end = data.track.at(-1), k = w / 5000;
+    const cell = i => [i % data.cols * data.cell, Math.floor(i / data.cols) * data.cell, data.cell, data.cell];
+    const now = Array.from({ length: data.balls }, (_, i) => [0, 1, 2, 3].map(n => a[i * 4 + n] + (b[i * 4 + n] - a[i * 4 + n]) * part));
+    // far ones first, so near ones cover them
+    for (const i of now.map((_, i) => i).sort((p, q) => now[q][3] - now[p][3])) {
+      const [x, y, r] = now[i], R = r * data.pad * k, spot = [x * k - R, y * k - R, 2 * R, 2 * R];
+      if (y + r < 0) continue;
+      // lit by the open air on the way down, by the inside of the hopper as it comes to rest
+      const rest = clamp(1.15 - Math.hypot(x - end[i * 4], y - end[i * 4 + 1]) / r / 2, 0, 1);
+      if (rest < 1) ctx.drawImage(sheet, ...cell(data.balls), ...spot);
+      if (rest > 0) { ctx.globalAlpha = rest; ctx.drawImage(sheet, ...cell(i), ...spot); ctx.globalAlpha = 1; }
+    }
+  }
+  function tick(now) {
+    if (!playing) return;
+    time += clamp((now - last) / 1000, 0, .05); last = now; // a frame's time can be just before the click
+    if (time >= length()) { time = length(); playing = false; }
+    draw();
+    if (playing) requestAnimationFrame(tick);
+  }
+  new ResizeObserver(() => draw()).observe(canvas);
+  const self = {
+    async load() {
+      if (asked) return; asked = true;
+      sheet.src = src + '.webp';
+      const [json] = await Promise.all([fetch(src + '.json').then(r => r.json()), sheet.decode()]);
+      data = json; draw();
+      if (self.wanted) self.play();
+    },
+    wanted: false,
+    play() {
+      self.wanted = true;
+      if (!data) { self.load(); return; }
+      if (reduced()) { time = length(); draw(); return; }
+      if (playing || time >= length()) return;
+      playing = true; last = performance.now(); requestAnimationFrame(tick);
+    },
+    // only once the picture is out of sight, so nothing vanishes while you can see it
+    empty() { if (self.wanted || playing || time) { self.wanted = playing = false; time = 0; draw(); } },
+  };
+  return self;
+}
+
 /* The season. Each month is one picture of the place, the robot as it stood the month before, and the parts that arrive now.
-   All of them share one camera, so the shop can turn into the field while the new parts come down onto it. */
+   All of them share one camera, so the shop can turn into the field while the new parts come down onto it. On match day the new parts are the balls. */
 const year = $('.year');
 if (year) {
-  const months = $$('.month', year), fresh = months.map(m => $('.fresh', m));
+  const months = $$('.month', year), fresh = months.map(m => $('.fresh', m)), balls = fallingBalls($('.fall', year), '/assets/images/scene/match-balls');
   const each = f => Object.fromEntries(months.map((_, i) => [i, f(i)]));
-  let seen = false;
+  let seen = false, matchDay = false;
   // How much of each month shows. The shares always add up to one, so a change of mind halfway never leaves a dark gap.
-  const share = spring(each(i => i ? 0 : 1), now => months.forEach((m, i) => { const v = clamp(now[i], 0, 1); m.style.opacity = v; m.style.visibility = v < .002 ? 'hidden' : 'visible'; }), { response: .75, rest: .001 });
+  const share = spring(each(i => i ? 0 : 1), now => months.forEach((m, i) => { const v = clamp(now[i], 0, 1); m.style.opacity = v; m.style.visibility = v < .002 ? 'hidden' : 'visible'; if (i === 3 && v < .002 && !matchDay) balls.empty(); }), { response: .75, rest: .001 });
   // How far each month's new parts are above their place: 0 is fitted, 1 is still overhead
-  const lift = spring(each(i => i ? 1 : 0), now => fresh.forEach((f, i) => { f.style.transform = `translateY(${-now[i] * 34}%)`; f.style.opacity = clamp(1.15 - now[i] * 1.3, 0, 1); }), { response: .8, damping: .86, rest: .001 });
+  const lift = spring(each(i => i ? 1 : 0), now => fresh.forEach((f, i) => { if (f) f.style.transform = `translateY(${-now[i] * 34}%)`; if (f) f.style.opacity = clamp(1.15 - now[i] * 1.3, 0, 1); }), { response: .8, damping: .86, rest: .001 });
   const go = (s, to) => reduced() ? s.set(to) : s.to(to);
   const pick = i => {
-    seen = true;
+    seen = true; matchDay = i === 3;
     go(share, each(k => +(k === i)));
+    if (matchDay) balls.play();
     go(lift, each(k => +(k > i))); // later months' parts lift off again when you go back
   };
   share.set(each(i => +!i)); lift.set(each(i => +(i > 0)));
   liquidTabs($('.liquid-tabs', year), pick);
   glass($('.liquid-bar', year), { rim: 14, strength: 34 }); glass($('.liquid-drop', year), { rim: 9, strength: 18 }); glass($('.stage', year), { rim: 22, strength: 60 });
   // the pictures for every month load just before the section is reached
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $$('.views img', year).forEach(v => { v.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '900px' }).observe(year);
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { $$('.views img', year).forEach(v => { v.loading = 'eager'; }); balls.load(); o.disconnect(); } }, { rootMargin: '900px' }).observe(year);
   // the first part arrives as the section does
   if (!reduced()) { lift.set({ 0: 1 }); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!seen) lift.to({ 0: 0 }); } }, { threshold: .35 }).observe(year); }
 }
